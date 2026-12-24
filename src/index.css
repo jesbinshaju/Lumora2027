@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+/*
+ * OPTIONAL LOCAL FONTS
+ * Drop Ethnocentric-Rg.woff2 and BrittanySignature.woff2 into /public/fonts/
+ * and uncomment below. Note: the LUMORA 2.0 wordmark is a custom vector SVG.
+ */
+/*
+@font-face {
+  font-family: 'Ethnocentric';
+  src: url('/fonts/Ethnocentric-Rg.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Brittany Signature';
+  src: url('/fonts/BrittanySignature.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+*/
+
+@theme {
+  --color-void: #01020e;
+  --color-midnight: #090827;
+  --color-indigo-deep: #13133b;
+  --color-twilight: #22154a;
+  --color-plum: #3b2c62;
+  --color-violet-muted: #5d4f78;
+  --color-dusty-rose: #b1979a;
+  --color-gold: #d6ad62;
+  --color-lavender-soft: #e8d9f2;
+  --color-lavender: #c7a9f1;
+  --color-silver: #c5c3d0;
+
+  --font-display: 'Ethnocentric', 'Exo 2', system-ui, sans-serif;
+  --font-body: 'Exo 2', system-ui, -apple-system, sans-serif;
+  --font-script: 'Brittany Signature', 'Allura', cursive;
+}
+
+:root {
+  color-scheme: dark;
+  background-color: #01020e;
+  color: #c5c3d0;
+  font-family: var(--font-body);
+}
+
+html,
+body {
+  overflow-x: clip;
+  background-color: #01020e;
+}
+
+/* Tapered hairline rule */
+.taper-line-left {
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, rgba(232, 217, 242, 0.45) 100%);
+}
+.taper-line-right {
+  height: 1px;
+  background: linear-gradient(90deg, rgba(232, 217, 242, 0.45) 0%, transparent 100%);
+}
+
+/* Slow, seamless GPU rotation for the isolated spiral galaxy layer */
+@keyframes galaxySpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+.animate-galaxy-spin {
+  animation: galaxySpin 140s linear infinite;
+  will-change: transform;
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-galaxy-spin {
+    animation: none;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #01020e;
+}
+::-webkit-scrollbar-thumb {
+  background: #3b2c62;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #d6ad62;
+}
